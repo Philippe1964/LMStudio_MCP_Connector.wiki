@@ -30,13 +30,13 @@ Pour éviter d'envoyer une requête à un GPU déjà à 100% d'utilisation sur u
 
 ```mermaid
 flowchart TD
-    A["Requête entrante (ex: lmstudio_chat)"] --> B["Filtrer instances éligibles pour le rôle 'chat'"]
-    B --> C["Éliminer les instances avec Circuit Breaker ouvert (OFFLINE)"]
-    C --> D["Trier par statut de santé (ONLINE > UNKNOWN / DEGRADED)"]
-    D --> E["Trier par connexions en vol ascendantes (inFlightRequests)"]
-    E --> F["Trier par Priorité configurée (priority)"]
-    F --> G["Trier par plus faible latence observée (latencyMs)"]
-    G --> H["Sélectionner la meilleure instance disponible"]
+    A["Requete entrante (lmstudio_chat)"] --> B["Filtrer instances eligibles pour le role chat"]
+    B --> C["Eliminer instances hors-ligne (Circuit Breaker)"]
+    C --> D["Trier par statut de sante (ONLINE > UNKNOWN)"]
+    D --> E["Trier par connexions en vol (Least-Connections)"]
+    E --> F["Trier par priorite configuree"]
+    F --> G["Trier par plus faible latence observee"]
+    G --> H["Selectionner la meilleure instance disponible"]
 ```
 
 ### Exemple de comportement
@@ -66,4 +66,3 @@ LMSTUDIO_INSTANCES=[{"id":"gpu-01","url":"http://127.0.0.1:1234","roles":["all"]
 
 ### Directement depuis le Dashboard Web
 Sur `http://127.0.0.1:9123/`, remplissez le formulaire "Ajouter une Nouvelle Instance" : l'instance est injectée à chaud dans le pool sans redémarrer le daemon.
-

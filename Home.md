@@ -19,15 +19,14 @@
 
 ```mermaid
 flowchart LR
-    A["Agent Antigravity / IDE"] -->|Stdio JSON-RPC| B["Pont Stdio Intelligent"]
-    B -->|Détection automatique| C{"Daemon Actif (Port 9123) ?"}
-    C -->|Oui| D["Daemon HTTP & Pool Manager"]
-    C -->|Non| E["Mode Autonome Local"]
-    D -->|Least-Connections| F["Pool LM Studio (Multi-Machines)"]
-    D -.->|Monitoring SSE| G["Dashboard Web GUI"]
+    A["Agent Antigravity / IDE"] -->|"Stdio JSON-RPC"| B["Pont Stdio Intelligent"]
+    B -->|"Detection automatique"| C{"Daemon Actif sur Port 9123 ?"}
+    C -->|"Oui"| D["Daemon HTTP et Pool Manager"]
+    C -->|"Non"| E["Mode Autonome Local"]
+    D -->|"Least-Connections"| F["Pool LM Studio Multi-Machines"]
+    D -.->|"Monitoring SSE"| G["Dashboard Web GUI"]
 ```
 
 - **Économie Maximale de Tokens Payants** : Déleguer 100% du travail cognitif et du code aux modèles locaux gratuits.
 - **Résilience Totale** : Continuité de service assurée : si toutes les machines locales sont éteintes, Antigravity reçoit immédiatement l'instruction de basculer sur ses LLMs distants.
 - **Zéro Dépendance Runtime** : Conçu exclusivement avec les modules natifs Node.js (`node:http`, `node:events`, `fetch`, `readline`, `AbortController`).
-

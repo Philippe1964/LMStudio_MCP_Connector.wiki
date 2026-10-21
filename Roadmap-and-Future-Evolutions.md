@@ -7,18 +7,29 @@ Cette page documente les axes d'évolutions prioritaires planifiés pour le conn
 ## 🗺️ Matrice des Chantiers
 
 ```mermaid
-gantt
-    title Feuille de Route des Évolutions
-    dateFormat  YYYY-MM
-    section Version 2.0 (Actuel)
-    Mode Daemon & GUI Web               :done, v2_1, 2026-10, 2026-10
-    Multi-Instances & Load Balancing    :done, v2_2, 2026-10, 2026-10
-    Pont Transparent Stdio/Daemon       :done, v2_3, 2026-10, 2026-10
-    Directive Repli Distant Antigravity :done, v2_4, 2026-10, 2026-10
-    section Chantiers Suivants
-    A. MCP Prompts Prédéfinis           :active, prompt_1, 2026-10, 2026-11
-    C. RAG & Mémoire Vectorielle        :rag_1, 2026-11, 2026-12
+flowchart LR
+    subgraph V2["Version 2.0 (Actuel)"]
+        direction TB
+        V2A["Mode Daemon et Web GUI"]
+        V2B["Multi-Instances et Load Balancing"]
+        V2C["Pont Transparent Stdio/Daemon"]
+        V2D["Directive Repli Distant Antigravity"]
+    end
+
+    subgraph Suivant["Chantiers Suivants"]
+        direction TB
+        A["A. MCP Prompts Predefinis"]
+        C["C. RAG et Memoire Vectorielle"]
+    end
+
+    V2 --> Suivant
 ```
+
+| Chantier | Statut | Description |
+| :--- | :--- | :--- |
+| **Version 2.0 Core** | ✅ Terminé | Mode Daemon, GUI Web temps réel, Multi-Instances, Failover et Fallback transparent. |
+| **A. MCP Prompts Prédéfinis** | 🔄 Prêt à démarrer | Gabarits de code/tests/refactoring DDD réduisant les tokens de prompt. |
+| **C. RAG & Mémoire Vectorielle** | 📅 Planifié | Store vectoriel local avec partitionnement par modèle d'embeddings. |
 
 ---
 
@@ -45,4 +56,3 @@ Fournir aux agents un outil MCP d'indexation vectorielle du code et de recherche
 - **Partitionnement par modèle d'embedding** : Chaque collection d'index est liée au modèle qui l'a créée (`collection.model_id`) pour éviter les incohérences dimensionnelles lors des changements dynamiques de modèle.
 - **Délégation multi-instances** : Les requêtes d'indexation vectorielle utilisent l'instance du pool taggée avec le rôle `embeddings`, garantissant que les calculs de vecteurs ne ralentissent pas la génération de code.
 - **Outils MCP dédiés** : `lmstudio_rag_index` et `lmstudio_rag_search`.
-

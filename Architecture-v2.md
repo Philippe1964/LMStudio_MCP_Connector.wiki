@@ -8,43 +8,43 @@ Ce document détaille l'architecture modulaire de **LM Studio MCP Connector v2.0
 
 ```mermaid
 flowchart TD
-    subgraph Clients["Clients & Consommateurs MCP"]
+    subgraph Clients["Clients et Consommateurs MCP"]
         AGY["Antigravity IDE / Agent"]
         IDE["Cursor / Claude Desktop"]
-        NAV["Navigateur Web (Dashboard)"]
+        NAV["Navigateur Web - Dashboard"]
     end
 
     subgraph Connector["LM Studio MCP Connector Core"]
-        Bridge["Stdio JSON-RPC Handler<br/><i>(server.ts)</i>"]
-        Probe["Daemon Auto-Detector<br/><i>(McpServer.probeDaemon)</i>"]
-        Daemon["HTTP & SSE Daemon Server<br/><i>(daemon-server.ts - Port 9123)</i>"]
-        Router["JSON-RPC Dispatcher & Tools Catalog<br/><i>(tools.ts)</i>"]
-        Pool["Multi-Instance Pool Manager<br/><i>(pool-manager.ts)</i>"]
+        Bridge["Stdio JSON-RPC Handler (server.ts)"]
+        Probe["Daemon Auto-Detector (probeDaemon)"]
+        Daemon["HTTP et SSE Daemon Server (Port 9123)"]
+        Router["JSON-RPC Dispatcher et Tools Catalog"]
+        Pool["Multi-Instance Pool Manager (pool-manager.ts)"]
         LB["Least-Connections Load Balancer"]
-        CB["Circuit Breaker & Health Poller"]
+        CB["Circuit Breaker et Health Poller"]
     end
 
     subgraph Cluster["Instances LM Studio Réparties"]
-        LM1["Instance Locale GPU 1<br/><i>127.0.0.1:1234 (all)</i>"]
-        LM2["Machine Réseau LAN GPU 2<br/><i>192.168.0.108:1234 (all)</i>"]
-        LM3["Serveur Dédié GPU 3<br/><i>192.168.0.43:1234 (chat)</i>"]
+        LM1["Instance Locale GPU 1 - 127.0.0.1:1234"]
+        LM2["Machine Reseau LAN GPU 2 - 192.168.0.108:1234"]
+        LM3["Serveur Dedie GPU 3 - 192.168.0.43:1234"]
     end
 
-    AGY -->|stdin / stdout| Bridge
-    IDE -->|stdin / stdout| Bridge
+    AGY -->|"Flux Stdio"| Bridge
+    IDE -->|"Flux Stdio"| Bridge
     Bridge --> Probe
-    Probe -->|Si Daemon UP (HTTP :9123/mcp)| Daemon
-    Probe -->|Si Daemon DOWN (Autonome)| Router
+    Probe -->|"Si Daemon actif sur port 9123"| Daemon
+    Probe -->|"Si Daemon inactif (Mode autonome)"| Router
 
-    NAV -->|HTTP GET / & SSE /api/events| Daemon
+    NAV -->|"HTTP GET et SSE events"| Daemon
 
     Daemon --> Router
     Router --> Pool
     Pool --> LB
     Pool --> CB
-    LB -->|Routage optimal| LM1
-    LB -->|Routage optimal| LM2
-    LB -->|Routage optimal| LM3
+    LB -->|"Routage optimal"| LM1
+    LB -->|"Routage optimal"| LM2
+    LB -->|"Routage optimal"| LM3
 ```
 
 ---
@@ -78,4 +78,3 @@ La version 2.0 résout cela grâce à son **pont transparent** :
 | `src/server.ts` | Serveur Stdio JSON-RPC avec support du proxy HTTP transparent. |
 | `src/daemon-server.ts` | Serveur HTTP/SSE natif (`node:http`) hébergeant l'API REST, le point d'entrée MCP HTTP et la GUI Web. |
 | `src/index.ts` | Point d'entrée exécutable (CLI, `--daemon`, `--check-health`, stdio bridge). |
-

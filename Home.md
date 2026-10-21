@@ -6,12 +6,12 @@
 
 ## 🧭 Sommaire de la Documentation
 
-1. [[Architecture-v2]] — Vue globale du système, flux de données Stdio/HTTP et pont transparent.
-2. [[Multi-Instance-and-Load-Balancing]] — Gestion du pool, algorithme *Least-Connections* et routage par rôle (`chat`, `embeddings`).
-3. [[Failover-and-Resilience]] — Circuit Breaker, bascule transparente et directive de repli distant Antigravity (*Remote Fallback*).
-4. [[Web-GUI-Dashboard]] — Interface Web de monitoring en temps réel, Server-Sent Events (SSE) et API REST.
-5. [[Configuration-and-Deployment]] — Options CLI, variables d'environnement, configuration Antigravity et multi-OS.
-6. [[Roadmap-and-Future-Evolutions]] — Prochaines étapes : MCP Prompts prédéfinis et RAG local vectoriel.
+1. [Architecture Système v2.0](Architecture-v2) — Vue globale du système, flux de données Stdio/HTTP et pont transparent.
+2. [Multi-Instances & Load Balancing](Multi-Instance-and-Load-Balancing) — Gestion du pool, algorithme *Least-Connections* et routage par rôle (`chat`, `embeddings`).
+3. [Résilience & Repli Distant](Failover-and-Resilience) — Circuit Breaker, bascule transparente et directive de repli distant Antigravity (*Remote Fallback*).
+4. [Dashboard Web & Monitoring](Web-GUI-Dashboard) — Interface Web de monitoring en temps réel, Server-Sent Events (SSE) et API REST.
+5. [Configuration & Déploiement](Configuration-and-Deployment) — Options CLI, variables d'environnement, configuration Antigravity et multi-OS.
+6. [Feuille de Route & Évolutions](Roadmap-and-Future-Evolutions) — Prochaines étapes : MCP Prompts prédéfinis et RAG local vectoriel.
 
 ---
 

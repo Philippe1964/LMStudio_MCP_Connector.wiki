@@ -1,12 +1,12 @@
 ### Documentation Wiki
 
-- [[Home|Accueil]]
-- [[Architecture-v2|Architecture v2.0]]
-- [[Multi-Instance-and-Load-Balancing|Multi-Instances & Load Balancing]]
-- [[Failover-and-Resilience|Résilience & Repli Distant]]
-- [[Web-GUI-Dashboard|Dashboard Web & Monitoring]]
-- [[Configuration-and-Deployment|Configuration & Déploiement]]
-- [[Roadmap-and-Future-Evolutions|Feuille de Route]]
+- [Accueil](Home)
+- [Architecture v2.0](Architecture-v2)
+- [Multi-Instances & Load Balancing](Multi-Instance-and-Load-Balancing)
+- [Résilience & Repli Distant](Failover-and-Resilience)
+- [Dashboard Web & Monitoring](Web-GUI-Dashboard)
+- [Configuration & Déploiement](Configuration-and-Deployment)
+- [Feuille de Route](Roadmap-and-Future-Evolutions)
 
 ---
 
@@ -14,4 +14,3 @@
 - [Dépôt GitHub](https://github.com/Philippe1964/LMStudio_MCP_Connector)
 - [Spécification MCP](https://modelcontextprotocol.io/)
 - [Site Officiel LM Studio](https://lmstudio.ai/)
-
